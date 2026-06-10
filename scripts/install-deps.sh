@@ -699,7 +699,7 @@ do_install_azure_storage_sdk() {
         azure_storage_sdk_cmake_options+=("-DCMAKE_BUILD_TYPE:STRING=Release")
     fi
 
-    cmake "${azure_storage_sdk_cmake_options[@]}" . || return
+    cmake -DCMAKE_POSITION_INDEPENDENT_CODE=ON "${azure_storage_sdk_cmake_options[@]}" . || return
 
     cmake --build . || return
     $SUDO cmake --build . --target install || return
