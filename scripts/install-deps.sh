@@ -1431,7 +1431,8 @@ if [[ $install_all_deps != "true" && $install_aduc_deps != "true" && \
     $install_do != "true" && $install_azure_iot_sdk != "true" && \
     $install_catch2 != "true" && $install_swupdate != "true" && \
     $install_cmake != "true" && $install_shellcheck != "true" && \
-    $install_githooks != "true" && $install_delta != "true" ]]; then
+    $install_githooks != "true" && $install_delta != "true" && \
+    $install_packages_only != "true" && $install_azure_storage_sdk != "true" ]]; then
     install_all_deps=true
 fi
 
