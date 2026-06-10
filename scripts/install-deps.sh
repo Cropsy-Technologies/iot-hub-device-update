@@ -710,6 +710,11 @@ do_install_azure_storage_sdk() {
 }
 
 do_install_delta() {
+    if [[ $is_arm32 == "true" ]]; then
+        echo "Skipping delta processor on armhf."
+        return 0
+    fi
+
     echo "Installing iot-hub-device-update-delta library ..."
 
     # Compute effective_delta_ref early so we can check the stamp.
