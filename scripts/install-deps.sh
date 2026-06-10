@@ -1019,6 +1019,11 @@ BSDIFF_PC_EOF
 }
 
 do_install_cmake_from_source() {
+    if [[ $is_arm32 == "true" ]]; then
+        echo "Skipping CMake source build on armhf; falling back to system cmake."
+        return 1
+    fi
+
     local ret_value
     local cmake_src_url
     local cmake_tar_path
