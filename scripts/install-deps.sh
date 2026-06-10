@@ -1525,7 +1525,7 @@ if [[ $install_cmake == "true" ]]; then
         cmake_bin="${cmake_dir_symlink}/bin/cmake"
     else
         echo "Using system cmake..."
-        cmake_bin="cmake"
+        cmake_bin="$(command -v cmake)"
     fi
 fi
 
