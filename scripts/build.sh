@@ -560,6 +560,10 @@ if [[ $patch_version != "" ]]; then
     CMAKE_OPTIONS+=("-DADUC_VERSION_PATCH=$patch_version")
 fi
 
+if [[ -n ${ADUC_WARNINGS_AS_ERRORS:-} ]]; then
+    CMAKE_OPTIONS+=("-DADUC_WARNINGS_AS_ERRORS:BOOL=$ADUC_WARNINGS_AS_ERRORS")
+fi
+
 echo "CMAKE Options:"
 for opt in "${CMAKE_OPTIONS[@]}"; do
     echo "  $opt"
