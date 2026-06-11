@@ -544,6 +544,8 @@ option (ADUC_BUILD_WITH_DELIVERY_OPTIMIZATION
         "Build with Delivery Optimization support" ON)
 option (ADUC_ENABLE_CONSOLE_LOG "Enable console logging" ON)
 option (ADUC_ENABLE_FILE_LOG "Enable file logging" ON)
+option (ADUC_BUILD_EXAMPLE_COMPONENT_ENUMERATOR
+        "Build the example (contoso) component enumerator extension" ON)
 
 ### End CMake Options
 

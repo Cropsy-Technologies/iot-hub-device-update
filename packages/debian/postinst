@@ -270,7 +270,17 @@ register_reference_extensions() {
     register_extension_if_present "updateContentHandler" "$adu_extensions_sources_dir/$adu_steps_handler_file" "microsoft/update-manifest:5"
 
     echo "Register a reference component enumerator..."
-    register_extension_if_present "componentEnumerator" "$adu_extensions_sources_dir/$adu_example_component_enumerator_file"
+    if [ -f "$adu_extensions_sources_dir/$adu_example_component_enumerator_file" ]; then
+        register_extension_if_present "componentEnumerator" "$adu_extensions_sources_dir/$adu_example_component_enumerator_file"
+    elif [ -d "$adu_extensions_dir/component_enumerator" ]; then
+        # A registered enumerator makes the agent treat reference steps as
+        # proxy (component) updates, so a stale registration left behind by a
+        # previous package must be removed, not just skipped.
+        echo "Removing stale component enumerator registration..."
+        rm -rf "$adu_extensions_dir/component_enumerator"
+    else
+        echo "Skipping missing extension: $adu_example_component_enumerator_file"
+    fi
 
     echo "Register content downloader extension..."
     if [ "$requested_downloader" = "do" ]; then
