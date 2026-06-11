@@ -1,5 +1,5 @@
 add_subdirectory (content_downloaders)
-if (NOT WIN32)
+if (NOT WIN32 AND ADUC_BUILD_EXAMPLE_COMPONENT_ENUMERATOR)
     add_subdirectory (component_enumerators/examples/contoso_component_enumerator)
 endif ()
 add_subdirectory (download_handlers)
