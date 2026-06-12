@@ -73,7 +73,7 @@ ssize_t msg_send_req(int fd, const ApiWireRequestMsg* msg)
             return -1;
         }
         Log_Debug("msg_send_req: wrote %zd bytes of data", nbw);
-        return sizeof(uint16_t) * 3 + nbw;
+        return (ssize_t)(sizeof(uint16_t) * 3) + nbw;
     }
     Log_Debug("msg_send_req: wrote %zd bytes of data", bytes_written);
     return sizeof(uint16_t) * 3;
@@ -142,7 +142,7 @@ ssize_t msg_recv_req(int fd, ApiWireRequestMsg* out_msg)
             return wait_res;
         }
 
-        br = read(fd, ((char*)header_buf) + bytes_read_total, (MSG_HDR_LEN)-bytes_read_total);
+        br = read(fd, ((char*)header_buf) + bytes_read_total, MSG_HDR_LEN - (size_t)bytes_read_total);
         if (br < 0)
         {
             if (errno == EINTR)
@@ -285,7 +285,7 @@ ssize_t msg_recv_resp(int fd, ApiWireResponseMsg* out_msg)
     // Now read without select in loop - data is available
     while (total_bytes_read < (ssize_t)(RESP_MSG_READ_BUF_SIZE) && retries < MAX_RETRIES)
     {
-        bytes_read = read(fd, read_buf + total_bytes_read, RESP_MSG_READ_BUF_SIZE - total_bytes_read);
+        bytes_read = read(fd, read_buf + total_bytes_read, RESP_MSG_READ_BUF_SIZE - (size_t)total_bytes_read);
         if (bytes_read < 0)
         {
             if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK)
